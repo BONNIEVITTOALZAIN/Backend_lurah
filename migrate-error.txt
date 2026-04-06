@@ -1,0 +1,33 @@
+﻿
+  Dropping all tables ... 47.69ms DONE
+
+   INFO  Preparing database.  
+
+  Creating migration table  20.79ms DONE
+
+   INFO  Running migrations.  
+
+  0001_01_01_000000_create_roles_table  53.42ms DONE
+  0001_01_01_000000_create_users_table  109.29ms FAIL
+
+   Illuminate\Database\QueryException 
+
+  SQLSTATE[HY000]: General error: 1824 Failed to open the referenced table 'jabatans' (Connection: mysql, SQL: alter table `users` add constraint `users_jabatan_id_foreign` foreign key (`jabatan_id`) references `jabatans` (`id`) on delete set null)
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:825
+    821Γûò                     $this->getName(), $query, $this->prepareBindings($bindings), $e
+    822Γûò                 );
+    823Γûò             }
+    824Γûò 
+  Γ₧£ 825Γûò             throw new QueryException(
+    826Γûò                 $this->getName(), $query, $this->prepareBindings($bindings), $e
+    827Γûò             );
+    828Γûò         }
+    829Γûò     }
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:571
+      PDOException::("SQLSTATE[HY000]: General error: 1824 Failed to open the referenced table 'jabatans'")
+
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:571
+      PDOStatement::execute()
+
